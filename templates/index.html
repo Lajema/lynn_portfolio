@@ -19,7 +19,17 @@
     <nav class="navbar">
         <div class="logo">{{ data.name }}</div>
 
-        <ul class="nav-links">
+        <button
+            type="button"
+            class="nav-toggle"
+            id="navToggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="navLinks">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#about">About & Timeline</a></li>
@@ -104,16 +114,10 @@
 
                             <img
                                 src="{{ url_for('static', filename=project.image) }}"
-                                alt="{{ project.title }} preview"
+                                alt="{{ project.title }} thumbnail"
                                 loading="lazy"
                                 decoding="async"
-                                style="width: 100%; height: 100%; object-fit: cover; display: block;"
-                                onerror="this.style.display='none'; this.parentElement.classList.add('image-missing');"
                             >
-
-                            <span class="image-fallback">
-                                {{ project.title }}
-                            </span>
 
                         </a>
 
@@ -339,6 +343,81 @@
         </p>
 
     </footer>
+
+
+
+    <!-- Mobile Navigation JavaScript -->
+    <script>
+
+        (function () {
+
+            const navToggle = document.getElementById('navToggle');
+
+            const navLinks = document.getElementById('navLinks');
+
+            if (!navToggle || !navLinks) {
+                return;
+            }
+
+            const icon = navToggle.querySelector('i');
+
+            function setMenuState(isOpen) {
+
+                navLinks.classList.toggle('open', isOpen);
+
+                navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+                if (icon) {
+                    icon.classList.toggle('fa-bars', !isOpen);
+                    icon.classList.toggle('fa-xmark', isOpen);
+                }
+
+            }
+
+            navToggle.addEventListener('click', function () {
+
+                const isOpen = !navLinks.classList.contains('open');
+
+                setMenuState(isOpen);
+
+            });
+
+            // Close menu when a navigation link is clicked
+            navLinks.querySelectorAll('a').forEach(function (link) {
+
+                link.addEventListener('click', function () {
+
+                    setMenuState(false);
+
+                });
+
+            });
+
+            // Close menu when clicking outside the navbar
+            document.addEventListener('click', function (e) {
+
+                if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
+
+                    setMenuState(false);
+
+                }
+
+            });
+
+            // Reset menu state if resized past mobile breakpoint
+            window.addEventListener('resize', function () {
+
+                if (window.innerWidth > 768 && navLinks.classList.contains('open')) {
+
+                    setMenuState(false);
+
+                }
+
+            });
+
+        })();
+
+    </script>
 
 
 
