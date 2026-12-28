@@ -23,6 +23,12 @@ def home():
         # Each project shows the image at static/<image>. Just drop the file in static/images/.
         "projects": [
             {
+                "title": "Credit Risk Prediction", 
+                "tag": "Data Science / Machine Learning",
+                "image": "images/churn.png",
+                "url": "https://github.com/Lajema/credit-risk"
+            },
+            {
                 "title": "Churn Prediction", 
                 "tag": "Data Science / Machine Learning",
                 "image": "images/churn.png",
