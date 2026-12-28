@@ -117,6 +117,7 @@
                                 alt="{{ project.title }} thumbnail"
                                 loading="lazy"
                                 decoding="async"
+                                onerror="this.closest('.project-thumbnail').classList.add('is-broken');"
                             >
 
                         </a>
@@ -361,7 +362,7 @@
 
             const icon = navToggle.querySelector('i');
 
-            function setMenuState(isOpen) {
+            function setMenuState(isOpen, restoreFocus) {
 
                 navLinks.classList.toggle('open', isOpen);
 
@@ -372,44 +373,55 @@
                     icon.classList.toggle('fa-xmark', isOpen);
                 }
 
+                if (!isOpen && restoreFocus) {
+                    navToggle.focus();
+                }
+
             }
 
             navToggle.addEventListener('click', function () {
 
                 const isOpen = !navLinks.classList.contains('open');
 
-                setMenuState(isOpen);
+                setMenuState(isOpen, false);
 
             });
 
-            // Close menu when a navigation link is clicked
             navLinks.querySelectorAll('a').forEach(function (link) {
 
                 link.addEventListener('click', function () {
 
-                    setMenuState(false);
+                    setMenuState(false, false);
 
                 });
 
             });
 
-            // Close menu when clicking outside the navbar
             document.addEventListener('click', function (e) {
 
                 if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
 
-                    setMenuState(false);
+                    setMenuState(false, false);
 
                 }
 
             });
 
-            // Reset menu state if resized past mobile breakpoint
+            document.addEventListener('keydown', function (e) {
+
+                if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+
+                    setMenuState(false, true);
+
+                }
+
+            });
+
             window.addEventListener('resize', function () {
 
                 if (window.innerWidth > 768 && navLinks.classList.contains('open')) {
 
-                    setMenuState(false);
+                    setMenuState(false, false);
 
                 }
 
@@ -436,12 +448,9 @@
 
             const viewport = document.querySelector('.carousel-viewport');
 
-
-            // Stop if carousel elements are unavailable
             if (!track || !prevBtn || !nextBtn || !dotsWrap || !viewport) {
                 return;
             }
-
 
             const cards = Array.from(track.children);
 
@@ -451,13 +460,10 @@
                 return;
             }
 
-
             let visible = getVisibleCount();
 
             let index = 0;
 
-
-            // Determine the number of visible cards
             function getVisibleCount() {
 
                 if (window.innerWidth <= 700) {
@@ -472,16 +478,12 @@
 
             }
 
-
-            // Calculate maximum carousel position
             function maxIndex() {
 
                 return Math.max(0, cards.length - visible);
 
             }
 
-
-            // Create navigation dots
             function buildDots() {
 
                 dotsWrap.innerHTML = '';
@@ -515,8 +517,6 @@
 
             }
 
-
-            // Update carousel position
             function update() {
 
                 index = Math.max(0, Math.min(index, maxIndex()));
@@ -529,17 +529,12 @@
 
                 const offset = index * (cardWidth + gap);
 
-
                 track.style.transform = `translateX(-${offset}px)`;
 
-
-                // Update navigation buttons
                 prevBtn.disabled = index === 0;
 
                 nextBtn.disabled = index >= maxIndex();
 
-
-                // Hide controls when all projects fit
                 const showControls = cards.length > visible;
 
                 prevBtn.style.visibility = showControls ? 'visible' : 'hidden';
@@ -548,8 +543,6 @@
 
                 dotsWrap.style.display = showControls ? 'flex' : 'none';
 
-
-                // Update active navigation dot
                 Array.from(dotsWrap.children).forEach(function (dot, i) {
 
                     dot.classList.toggle('active', i === index);
@@ -563,8 +556,6 @@
 
             }
 
-
-            // Previous project
             prevBtn.addEventListener('click', function () {
 
                 index = Math.max(0, index - 1);
@@ -573,8 +564,6 @@
 
             });
 
-
-            // Next project
             nextBtn.addEventListener('click', function () {
 
                 index = Math.min(maxIndex(), index + 1);
@@ -583,13 +572,9 @@
 
             });
 
-
-
-            // Swipe support for mobile devices
             let startX = 0;
 
             let isDragging = false;
-
 
             track.addEventListener('touchstart', function (e) {
 
@@ -598,7 +583,6 @@
                 isDragging = true;
 
             }, { passive: true });
-
 
             track.addEventListener('touchend', function (e) {
 
@@ -622,9 +606,6 @@
 
             }, { passive: true });
 
-
-
-            // Recalculate carousel when browser resizes
             let resizeTimeout;
 
             window.addEventListener('resize', function () {
@@ -651,15 +632,10 @@
 
             });
 
-
-
-            // Initialize carousel
             buildDots();
 
             update();
 
-
-            // Recalculate after images load
             window.addEventListener('load', update);
 
         })();
