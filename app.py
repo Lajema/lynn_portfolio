@@ -24,9 +24,9 @@ def home():
         "projects": [
             {
                 "title": "Credit Risk Prediction", 
-                "tag": "Data Science / Machine Learning",
-                "image": "images/churn.png",
-                "url": "https://github.com/Lajema/credit-risk"
+                "tag": "Python / Flask / React",
+                "image": "images/credit.png",
+                "url": "https://github.com/Lajema/Credit-Risk-Prediction"
             },
             {
                 "title": "Churn Prediction", 
