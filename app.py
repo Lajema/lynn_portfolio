@@ -8,7 +8,7 @@ def home():
         "name": "Lynn Ajema",
         "title": "Data Scientist & MEL Officer",
         "socials": {
-            "linkedin": "https://www.linkedin.com/in/lynn-ajema-8331ba197",
+            "linkedin": "https://www.linkedin.com/in/lynn-ajema-msc-8331ba197/",
             "github": "https://github.com/Lajema"
         },
         "skills": [
