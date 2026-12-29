@@ -26,7 +26,7 @@ def home():
                 "title": "Credit Risk Prediction", 
                 "tag": "Python / Flask / React",
                 "image": "images/credit.png",
-                "url": "https://github.com/Lajema/Credit-Risk-Prediction"
+                "url": "https://docs.google.com/document/d/1xX-BciZB3zXn5hAx5Wj7Kt-jDRA-0iXt/edit#heading=h.sbx6azq02tzr"
             },
             {
                 "title": "Churn Prediction", 
