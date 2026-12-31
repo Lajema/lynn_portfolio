@@ -25,7 +25,7 @@ def home():
             {
                 "title": "Credit Risk Prediction", 
                 "tag": "Python / Flask / React",
-                "image": "images/credit.png",
+                "image": "images/credit(1).png",
                 "url": "https://docs.google.com/document/d/1xX-BciZB3zXn5hAx5Wj7Kt-jDRA-0iXt/edit#heading=h.sbx6azq02tzr"
             },
             {
@@ -33,6 +33,12 @@ def home():
                 "tag": "Data Science / Machine Learning",
                 "image": "images/churn.png",
                 "url": "https://github.com/Lajema/churn_prediction"
+            },
+            {
+                "title": "KPMDC Healthcare Dashboard", 
+                "tag": "Data Analysis / Data Visualization",
+                "image": "images/healthcare.png",
+                "url": "https://lajema-health-kmpdc-app-np0yvy.streamlit.app/"
             },
             {
                 "title": "Kenya Economic Story", 
